@@ -51,7 +51,7 @@ Designs: https://claude.ai/artifact/E4zz7Wu395hadTiVibdcoe. Ideas offered for th
 |---|---|
 | The Sleep sync plugin for KOReader | `kobo/plugin/` (its README covers how a sync runs and its tests) |
 | The Kobo's look, emulator, deploy script | `kobo/look/` (its `CLAUDE.md` covers the workflow and the pitfalls) |
-| The server side: NixOS module and the Export | `nixbox/` (`module.nix`, `highlights-ingest.py` and its tests) |
+| The server side: NixOS module and the Export | `nixbox/` (`module.nix` for the Kobo and Obsidian side, `library.nix` for Archive → Library, `highlights-ingest.py` and its tests) |
 | The glossary | `CONTEXT.md` |
 | Decision records | `docs/adr/` |
 
@@ -59,4 +59,4 @@ Use the glossary's words (Highlight, Note, Source, Page, Shelf, Library, Archive
 
 Run `just test` before and after a change. The Export's tests guard the promise about the reader's text.
 
-What is particular to jjmachan's machines stays out of this repo: the nixbox switches the module on from `~/workspace/personal/nixos-config` (`hosts/nixbox/media/reading.nix`), which holds the paths and the Kobo's device ID. A change to `nixbox/` reaches the nixbox in two steps: commit and push here, then `just update reading` and switch there. The Archive and Library themselves (Calibre-Web, the phone's share) are still defined in that repo, in `hosts/nixbox/media/books.nix`.
+What is particular to jjmachan's machines stays out of this repo: the nixbox switches the module on from `~/workspace/personal/nixos-config` (`hosts/nixbox/media/reading.nix`), which holds the paths and the Kobo's device ID. A change to `nixbox/` reaches the nixbox in two steps: commit and push here, then `just update reading` and switch there. That repo also keeps Syncthing itself, the tunnel that publishes Calibre-Web, and the secret file.

@@ -1,5 +1,6 @@
 # The server side of the reading system, as a NixOS module.
 #
+#   Books come in:    phone --> Archive --> Library          (library.nix, optional)
 #   Books go down:    Library --> flat folder of links --(send-only)--> the Shelf on the Kobo
 #   Highlights go up: Kobo --(receive-only)--> highlightsDir --> the Export --> Obsidian vault
 #
@@ -16,6 +17,8 @@
 #     group = "media";
 #     booksDir = "/srv/media/books";
 #     kobo.deviceId = "XXXXXXX-…";
+#     # Optional: also run the books side (Calibre-Web and the phone's share).
+#     library = { enable = true; uid = 1000; gid = 100; phone.deviceId = "XXXXXXX-…"; };
 #   };
 #
 # It expects the host to run Syncthing already (services.syncthing.enable) and
@@ -53,6 +56,8 @@ let
   syncReady = "${cfg.obsidianDir}/sync-ready";
 in
 {
+  imports = [ ./library.nix ];
+
   options.services.reading = {
     enable = lib.mkEnableOption "the server side of the reading system (books to the Kobo, highlights to Obsidian)";
 
@@ -87,7 +92,7 @@ in
       type = lib.types.str;
       default = "${cfg.booksDir}/calibre-library";
       defaultText = lib.literalExpression ''"''${config.services.reading.booksDir}/calibre-library"'';
-      description = "The Library: a Calibre library, made and filled by something else.";
+      description = "The Library: a Calibre library. library.nix makes and fills it when services.reading.library is on; otherwise something else must.";
     };
 
     obsidianDir = lib.mkOption {

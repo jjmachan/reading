@@ -17,7 +17,7 @@ The point is learning, and the claim behind the design is that learning comes fr
 |---|---|
 | `kobo/plugin/` | The Sleep sync plugin for KOReader: runs Syncthing when the Kobo is put to sleep, until both sides confirm they match |
 | `kobo/look/` | KOReader's look on a Kobo Libra Colour: library grid, reading status bar, sleep screen, with an emulator to check changes |
-| `nixbox/` | The server side: a NixOS module, and the Export, the program that turns highlights into pages |
+| `nixbox/` | The server side as a NixOS module: the books pipeline (Archive, Calibre-Web, Library), the Kobo's shares, and the Export, the program that turns highlights into pages |
 | `docs/adr/` | Decisions that would otherwise look odd, and why they were made |
 
 Each folder has its own README or notes with the details.
@@ -54,10 +54,12 @@ services.reading = {
   booksDir = "/srv/media/books";
   kobo.deviceId = "XXXXXXX-…";   # the Kobo's Syncthing device ID
   openFirewall = true;           # the Kobo syncs over the local network
+  # Optional: the books side too (Calibre-Web in a container, the phone's share)
+  library = { enable = true; uid = 1000; gid = 100; phone.deviceId = "XXXXXXX-…"; };
 };
 ```
 
-`nixbox/module.nix` documents every option and the one-time setup of Obsidian's sync client. That client is not open source, so the host must allow unfree packages.
+`nixbox/module.nix` and `nixbox/library.nix` document every option and the one-time setup of Obsidian's sync client. That client is not open source, so the host must allow unfree packages.
 
 ## Working on it
 
