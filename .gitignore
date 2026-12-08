@@ -1,0 +1,16 @@
+# The Syncthing program for the Kobo: downloaded, never committed
+kobo/plugin/syncthing
+kobo/plugin/syncthing.old
+
+# Emulator downloads, runtime copy and screenshots
+kobo/look/emulator/.cache/
+kobo/look/emulator/.run/
+kobo/look/emulator/out/
+
+# Personal data: device settings, reading history, extracted book covers
+kobo/look/backups/
+kobo/look/design/covers/
+
+result
+.direnv/
+__pycache__/

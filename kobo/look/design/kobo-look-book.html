@@ -1,0 +1,405 @@
+<title>Kobo Look Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Inter+Tight:wght@500;600;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;0,8..60,900;1,8..60,600&display=swap">
+<style>
+/* Layout: a look book — page chrome stays quiet, the e-ink screens are the content; screens sit in a wrapping grid of device frames. */
+:root{
+  --bg:#F4F4F2; --surface:#FFFFFF; --fg:#18181B; --muted:#5E5E66; --line:#DADADD;
+  --accent:#2B55C9; --accent-soft:#E6ECFB; --warn:#9A5B00; --warn-soft:#FBF0DD;
+  --bezel:#232326;
+  /* e-ink mock tokens: fixed, they depict the device, not the page theme */
+  --paper:#F1F0EC; --ink:#141414; --ink2:#4A4A4A; --track:#CFCDC6; --rule:#D5D3CC;
+  --f-ui:"Geist", "Helvetica Neue", Arial, sans-serif;
+  --f-mono:"Geist Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111113; --surface:#1A1A1D; --fg:#EDEDEF; --muted:#A3A3AC; --line:#2D2D32;
+  --accent:#93AEFF; --accent-soft:#1E2A4D; --warn:#F2B866; --warn-soft:#3A2C14; --bezel:#050506; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111113; --surface:#1A1A1D; --fg:#EDEDEF; --muted:#A3A3AC; --line:#2D2D32;
+  --accent:#93AEFF; --accent-soft:#1E2A4D; --warn:#F2B866; --warn-soft:#3A2C14; --bezel:#050506; color-scheme:dark}
+body.white{--paper:#FAFAF8}
+body{background:var(--bg); color:var(--fg); font-family:var(--f-ui); font-size:15px; line-height:1.5}
+.wrap{max-width:1280px; margin:0 auto; padding-inline:clamp(16px,4vw,48px); padding-block:40px 80px; display:flex; flex-direction:column; gap:56px}
+
+header.top{display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end; justify-content:space-between}
+header.top h1{margin:0; font-size:clamp(30px,4.4vw,46px); font-weight:700; letter-spacing:-0.025em; line-height:1.05}
+header.top p{margin:10px 0 0; color:var(--muted); max-width:62ch}
+.controls{display:flex; flex-wrap:wrap; gap:16px}
+.seg{display:flex; flex-direction:column; gap:6px}
+.seg span{font-size:12px; color:var(--muted); font-weight:500}
+.seg div{display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface)}
+.seg button{font:inherit; font-size:13px; font-weight:500; border:0; background:none; color:var(--muted); padding:8px 14px; min-height:36px; cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg); color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+
+section{display:flex; flex-direction:column; gap:22px}
+.sec-head{display:flex; flex-wrap:wrap; gap:8px 24px; align-items:baseline; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:12px}
+.sec-head h2{margin:0; font-size:22px; font-weight:600; letter-spacing:-0.01em}
+.sec-head p{margin:0; color:var(--muted); font-size:14px; max-width:70ch}
+.legend{display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; color:var(--muted)}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)); gap:40px 28px}
+figure{margin:0; display:flex; flex-direction:column; gap:14px; min-width:0}
+figcaption{display:flex; flex-direction:column; gap:6px}
+figcaption .name{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-weight:600; font-size:16px}
+figcaption .name em{font-style:normal; font-family:var(--f-mono); font-size:12px; color:var(--muted); font-weight:400}
+figcaption p{margin:0; font-size:14px; color:var(--muted)}
+.tags{display:flex; flex-wrap:wrap; gap:6px}
+.tag{font-size:12px; font-weight:500; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+.tag.font{border-color:var(--accent); color:var(--accent)}
+.tag.addon{background:var(--accent-soft); border-color:transparent; color:var(--accent)}
+.tag.big{background:var(--warn-soft); border-color:transparent; color:var(--warn)}
+.tag.new{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+
+/* device */
+.dev{background:var(--bezel); border-radius:20px; padding:5.5% 5% 7%; box-shadow:0 1px 0 var(--line), 0 18px 40px -24px rgba(0,0,0,.45); max-width:100%}
+.screen{position:relative; aspect-ratio:600/798; container-type:inline-size; overflow:hidden; background:var(--paper); color:var(--ink); border-radius:2px}
+.s{position:absolute; inset:0; display:flex; flex-direction:column; --u:calc(100cqw / 600)}
+.s img{display:block; filter:saturate(.6) contrast(.95)}
+body.gray .s img{filter:grayscale(1) contrast(1.05)}
+
+/* shared bits inside screens */
+.tb{height:calc(52*var(--u)); flex-shrink:0; display:flex; align-items:center; justify-content:space-between}
+.tb div{display:flex; gap:calc(22*var(--u))}
+.tb svg{width:calc(22*var(--u)); height:calc(22*var(--u)); stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round}
+.bar{position:relative; background:var(--track)}
+.bar i{position:absolute; left:0; top:0; bottom:0; background:var(--ink)}
+.ticks b{position:absolute; top:calc(-3*var(--u)); width:1px; height:calc(100% + 6*var(--u)); background:var(--ink)}
+.ft{margin-top:auto; flex-shrink:0; display:flex; align-items:center; justify-content:space-between}
+
+/* A · Broadsheet */
+.lA{padding:0 calc(28*var(--u)); font-family:"Source Sans 3",sans-serif}
+.lA .tb svg{stroke-width:1.75}
+.lA .mast{display:flex; align-items:flex-end; justify-content:space-between; padding:calc(4*var(--u)) 0 calc(10*var(--u))}
+.lA .mast h3{margin:0; font-family:"Source Serif 4",serif; font-weight:900; font-size:calc(56*var(--u)); line-height:.9}
+.lA .mast div{text-align:right; font-size:calc(13*var(--u)); line-height:1.35; color:var(--ink2)}
+.lA .mast b{color:var(--ink)}
+.lA .dbl{height:calc(3*var(--u)); border-top:calc(3*var(--u)) solid var(--ink); border-bottom:1px solid var(--ink)}
+.lA .row{display:flex; align-items:center; gap:calc(18*var(--u)); padding:calc(12*var(--u)) 0; border-bottom:1px solid var(--ink)}
+.lA .row img{width:calc(64*var(--u)); height:calc(96*var(--u)); object-fit:cover; flex-shrink:0}
+.lA .meta{flex:1; min-width:0; display:flex; flex-direction:column; gap:calc(4*var(--u))}
+.lA .au{font-size:calc(11*var(--u)); font-weight:700; text-transform:uppercase; color:#3d3d3d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lA .ti{font-family:"Source Serif 4",serif; font-weight:700; font-size:calc(21*var(--u)); line-height:1.12; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lA .pg{font-size:calc(12.5*var(--u)); color:var(--ink2)}
+.lA .pct{width:calc(72*var(--u)); display:flex; flex-direction:column; align-items:flex-end; gap:calc(6*var(--u))}
+.lA .pct span{font-family:"Source Serif 4",serif; font-style:italic; font-weight:600; font-size:calc(24*var(--u)); line-height:1}
+.lA .pct .bar{width:100%; height:calc(3*var(--u))}
+.lA .ft{height:calc(40*var(--u)); border-top:1px solid var(--ink); font-size:calc(13*var(--u))}
+
+/* B · Swiss grid */
+.lB{padding:0 calc(24*var(--u)); font-family:"Inter Tight",sans-serif}
+.lB .tb svg{stroke-width:2.25}
+.lB .mast{display:flex; align-items:flex-end; justify-content:space-between; padding-bottom:calc(10*var(--u))}
+.lB .mast h3{margin:0; font-weight:800; font-size:calc(60*var(--u)); line-height:.85}
+.lB .mast div{display:flex; align-items:flex-end; gap:calc(14*var(--u)); font-weight:600; font-size:calc(13*var(--u))}
+.lB .mast b{font-weight:800; font-size:calc(30*var(--u)); line-height:.9}
+.lB .thick{height:calc(5*var(--u)); background:var(--ink)}
+.lB .g{padding-top:calc(16*var(--u)); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:calc(14*var(--u)) calc(16*var(--u))}
+.lB .g div{display:flex; flex-direction:column; gap:calc(7*var(--u))}
+.lB .g img{width:100%; height:calc(180*var(--u)); object-fit:cover}
+.lB .g .bar{height:calc(4*var(--u))}
+.lB .ft{height:calc(46*var(--u)); font-weight:600; font-size:calc(13*var(--u))}
+.lB .ft b{font-weight:800; font-size:calc(20*var(--u))}
+
+/* C · Quiet grid */
+.lC{padding:0 calc(30*var(--u)); font-family:"Instrument Sans",sans-serif}
+.lC .tb{color:#2a2a2a}
+.lC .tb svg{stroke-width:1.4}
+.lC .g{flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-content:center; gap:calc(26*var(--u)) calc(44*var(--u)); padding:calc(6*var(--u)) calc(40*var(--u)) 0}
+.lC .g div{display:flex; flex-direction:column; gap:calc(8*var(--u))}
+.lC .g img{width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:calc(3*var(--u))}
+.lC .g .bar{height:calc(2*var(--u)); border-radius:2px; overflow:hidden}
+.lC .ft{height:calc(44*var(--u)); font-size:calc(12.5*var(--u)); color:var(--ink2)}
+.lC .ft b{color:var(--ink); font-weight:600}
+
+/* D · Shelf */
+.lD{padding:0 calc(32*var(--u)); font-family:"Instrument Sans",sans-serif}
+.lD .tb{color:#2a2a2a}
+.lD .tb svg{stroke-width:1.4}
+.lD .h{display:flex; align-items:baseline; justify-content:space-between; padding:calc(14*var(--u)) 0 calc(6*var(--u))}
+.lD .h h3{margin:0; font-size:calc(26*var(--u)); font-weight:600; letter-spacing:-0.01em}
+.lD .h span{font-size:calc(12.5*var(--u)); color:var(--ink2)}
+.lD .row{display:flex; align-items:center; gap:calc(20*var(--u)); padding:calc(10*var(--u)) 0}
+.lD .row img{width:calc(58*var(--u)); height:calc(87*var(--u)); object-fit:cover; border-radius:calc(3*var(--u)); flex-shrink:0}
+.lD .meta{flex:1; min-width:0; display:flex; flex-direction:column; gap:calc(3*var(--u))}
+.lD .ti{font-size:calc(18*var(--u)); font-weight:600; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lD .au{font-size:calc(13.5*var(--u)); color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lD .meta .bar{margin-top:calc(8*var(--u)); width:calc(150*var(--u)); height:calc(2*var(--u)); border-radius:2px; overflow:hidden}
+.lD .pct{font-size:calc(13*var(--u)); font-weight:600; font-variant-numeric:tabular-nums}
+.lD .ft{height:calc(44*var(--u)); font-size:calc(12.5*var(--u)); color:var(--ink2)}
+
+/* E · Index (no covers) */
+.lE{padding:0 calc(36*var(--u)); font-family:"Instrument Sans",sans-serif}
+.lE .tb{color:#2a2a2a}
+.lE .tb svg{stroke-width:1.4}
+.lE .row{display:flex; align-items:center; gap:calc(20*var(--u)); padding:calc(15*var(--u)) 0; border-top:1px solid var(--rule)}
+.lE .row:first-of-type{border-top:0}
+.lE .meta{flex:1; min-width:0}
+.lE .ti{font-size:calc(19*var(--u)); font-weight:600; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lE .au{font-size:calc(13.5*var(--u)); color:var(--ink2); margin-top:calc(3*var(--u)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lE .pct{width:calc(64*var(--u)); display:flex; flex-direction:column; align-items:flex-end; gap:calc(6*var(--u)); font-size:calc(13*var(--u)); font-weight:600; font-variant-numeric:tabular-nums}
+.lE .pct .bar{width:100%; height:calc(2*var(--u)); border-radius:2px; overflow:hidden}
+.lE .ft{height:calc(44*var(--u)); font-size:calc(12.5*var(--u)); color:var(--ink2)}
+
+/* F · Now reading */
+.lF{padding:0 calc(32*var(--u)); font-family:"Instrument Sans",sans-serif}
+.lF .tb{color:#2a2a2a}
+.lF .tb svg{stroke-width:1.4}
+.lF .lab{font-size:calc(12*var(--u)); font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2)}
+.lF .hero{display:flex; gap:calc(24*var(--u)); padding:calc(14*var(--u)) 0 calc(28*var(--u)); align-items:flex-end}
+.lF .hero img{width:calc(168*var(--u)); height:calc(252*var(--u)); object-fit:cover; border-radius:calc(4*var(--u)); flex-shrink:0}
+.lF .hero .meta{flex:1; min-width:0; display:flex; flex-direction:column; gap:calc(6*var(--u)); padding-bottom:calc(4*var(--u))}
+.lF .hero h3{margin:0; font-size:calc(30*var(--u)); font-weight:600; line-height:1.08; letter-spacing:-0.01em}
+.lF .hero .au{font-size:calc(15*var(--u)); color:var(--ink2)}
+.lF .hero .bar{margin-top:calc(16*var(--u)); height:calc(3*var(--u)); border-radius:2px; overflow:hidden}
+.lF .hero .st{font-size:calc(13*var(--u)); color:var(--ink2); font-variant-numeric:tabular-nums}
+.lF .hero .st b{color:var(--ink); font-weight:600}
+.lF .cta{align-self:flex-start; margin-top:calc(14*var(--u)); font-size:calc(14*var(--u)); font-weight:600; padding:calc(9*var(--u)) calc(18*var(--u)); border:calc(1.5*var(--u)) solid var(--ink); border-radius:999px}
+.lF .rec{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:calc(18*var(--u)); padding-top:calc(14*var(--u))}
+.lF .rec div{display:flex; flex-direction:column; gap:calc(7*var(--u))}
+.lF .rec img{width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:calc(3*var(--u))}
+.lF .rec .bar{height:calc(2*var(--u)); border-radius:2px; overflow:hidden}
+.lF .ft{height:calc(44*var(--u)); font-size:calc(12.5*var(--u)); color:var(--ink2)}
+
+/* reading screens */
+.rd{padding:0 calc(44*var(--u)); font-family:"Literata",serif}
+.rd .txt{margin-top:calc(46*var(--u)); font-size:calc(16.5*var(--u)); line-height:calc(25.5*var(--u)); height:calc(663*var(--u)); text-align:justify; hyphens:auto; overflow:hidden; flex:none}
+.rd .txt p{margin:0}
+.rd .txt p + p{text-indent:1.5em}
+.rd.hdr .txt{margin-top:calc(14*var(--u))}
+.rd .hd{height:calc(40*var(--u)); flex-shrink:0; display:flex; align-items:flex-end; justify-content:space-between; font-family:"Instrument Sans",sans-serif; font-size:calc(11.5*var(--u)); color:var(--ink2)}
+.sb{flex-shrink:0; padding:calc(14*var(--u)) 0 calc(16*var(--u)); display:flex; flex-direction:column; gap:calc(9*var(--u)); font-family:"Instrument Sans",sans-serif; font-size:calc(12.5*var(--u)); font-variant-numeric:tabular-nums}
+.sb .bar{height:calc(2*var(--u))}
+.sb .line{display:flex; align-items:center; gap:calc(10*var(--u)); white-space:nowrap}
+.sb .c{justify-content:center}
+.sb .spread{justify-content:space-between}
+.sb .dot{color:#8a8a8a}
+.sb .ic{display:inline-flex; align-items:center; gap:calc(5*var(--u))}
+.sb .ic svg{width:calc(14*var(--u)); height:calc(14*var(--u)); stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.sb .along{display:flex; align-items:center; gap:calc(16*var(--u))}
+.sb .along .bar{flex:1; height:calc(3*var(--u))}
+.sb .stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:calc(10*var(--u))}
+.sb .stats div{display:flex; flex-direction:column; gap:calc(2*var(--u))}
+.sb .stats b{font-size:calc(17*var(--u)); font-weight:600; line-height:1.1}
+.sb .stats span{font-size:calc(10.5*var(--u)); color:var(--ink2); letter-spacing:.04em; text-transform:uppercase}
+.sb .w600{font-weight:600}
+
+/* mapping table */
+.tbl{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; min-width:620px; font-size:14px}
+th,td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
+td code{font-family:var(--f-mono); font-size:12.5px; background:var(--bg); padding:1px 6px; border-radius:4px}
+.next{color:var(--muted); font-size:14px; max-width:72ch; margin:0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Kobo Look Book</h1>
+      <p>Library and reading-screen designs for KOReader + Project: Title on your Kobo Libra Colour. The library is a demo of public-domain classics with generated covers; the page text is <i>Walden</i> (public domain).</p>
+    </div>
+    <div class="controls">
+      <div class="seg"><span id="lbl-covers">Covers</span><div role="group" aria-labelledby="lbl-covers">
+        <button type="button" id="cv-color" aria-pressed="true">Colour</button>
+        <button type="button" id="cv-gray" aria-pressed="false">Greyscale</button>
+      </div></div>
+      <div class="seg"><span id="lbl-paper">Paper</span><div role="group" aria-labelledby="lbl-paper">
+        <button type="button" id="pp-warm" aria-pressed="true">E-ink</button>
+        <button type="button" id="pp-white" aria-pressed="false">Bright</button>
+      </div></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-lib">
+    <div class="sec-head">
+      <h2 id="h-lib">Library</h2>
+      <div class="legend"><span>Effort:</span><span class="tag">Settings only</span><span class="tag font">Install fonts</span><span class="tag addon">Add-on script</span><span class="tag big">Bigger custom script</span></div>
+    </div>
+    <div class="grid">
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Quiet Grid library mockup: three by three cover grid with thin progress lines"><div class="s lC" id="lib-C"></div></div></div>
+        <figcaption><div class="name">Quiet Grid <em>C</em> <span class="tag new">New</span></div><p>Covers only, 3×3, lots of air. Thin progress line under each cover; no headings.</p><div class="tags"><span class="tag">Settings only</span><span class="tag font">Install fonts</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Shelf library mockup: airy list with small rounded covers"><div class="s lD" id="lib-D"></div></div></div>
+        <figcaption><div class="name">Shelf <em>D</em> <span class="tag new">New</span></div><p>Calm list, 6 per page. Small rounded covers, title and author, a short progress line and the percentage.</p><div class="tags"><span class="tag font">Install fonts</span><span class="tag addon">Add-on script</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Index library mockup: typographic list without covers"><div class="s lE" id="lib-E"></div></div></div>
+        <figcaption><div class="name">Index <em>E</em> <span class="tag new">New</span></div><p>No covers at all: just titles, authors and progress, 9 per page. Fastest to scan, fastest to draw on e-ink.</p><div class="tags"><span class="tag">Settings only</span><span class="tag font">Install fonts</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Now Reading library mockup: large current book with recent books below"><div class="s lF" id="lib-F"></div></div></div>
+        <figcaption><div class="name">Now Reading <em>F</em> <span class="tag new">New</span></div><p>The book you're in gets a big cover and a Continue button; the next four recent books sit underneath.</p><div class="tags"><span class="tag font">Install fonts</span><span class="tag big">Bigger custom script</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Broadsheet library mockup"><div class="s lA" id="lib-A"></div></div></div>
+        <figcaption><div class="name">Broadsheet <em>A · round 1</em></div><p>Newspaper-style list with a big serif masthead and double rule.</p><div class="tags"><span class="tag addon">Add-on script</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Swiss Grid library mockup"><div class="s lB" id="lib-B"></div></div></div>
+        <figcaption><div class="name">Swiss Grid <em>B · round 1</em></div><p>Heavy “Books” header and a dense 4×3 grid with thick progress bars.</p><div class="tags"><span class="tag font">Install fonts</span><span class="tag addon">Add-on script</span></div></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-read">
+    <div class="sec-head">
+      <h2 id="h-read">Reading screen</h2>
+      <p>Same page, five status-bar layouts. Every one shows chapter pages, time to finish the chapter, your average words per minute and the clock.</p>
+    </div>
+    <div class="grid">
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Reading page with a centred one-line status bar"><div class="s rd">
+          <div class="txt"></div>
+          <div class="sb">
+            <div class="bar ticks"><i style="width:39%"></i><b style="left:12%"></b><b style="left:39%"></b><b style="left:58%"></b><b style="left:81%"></b></div>
+            <div class="line c"><span class="w600">(12/31)</span><span class="dot">·</span><span>8 min left in chapter</span><span class="dot">·</span><span>248 wpm</span><span class="dot">·</span><span>10:42</span></div>
+          </div>
+        </div></div></div>
+        <figcaption><div class="name">Centred line <em>R1</em></div><p>One quiet line under a hairline progress bar with chapter marks.</p><div class="tags"><span class="tag addon">Add-on script</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Reading page with status items spread to the left, centre and right"><div class="s rd">
+          <div class="txt"></div>
+          <div class="sb">
+            <div class="bar ticks"><i style="width:39%"></i><b style="left:12%"></b><b style="left:39%"></b><b style="left:58%"></b><b style="left:81%"></b></div>
+            <div class="line spread"><span class="w600">(12/31)</span><span>8 min left · 248 wpm</span><span>10:42</span></div>
+          </div>
+        </div></div></div>
+        <figcaption><div class="name">Spread <em>R2</em></div><p>Chapter pages pinned left, clock pinned right, pace in the middle. Uses KOReader's built-in spacer.</p><div class="tags"><span class="tag addon">Add-on script</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Reading page with the clock in a top header and stats in the footer"><div class="s rd hdr">
+          <div class="hd"><span>Walden · Where I Lived, and What I Lived For</span><span>10:42</span></div>
+          <div class="txt"></div>
+          <div class="sb">
+            <div class="bar"><i style="width:39%"></i></div>
+            <div class="line"><span class="w600">(12/31)</span><span class="dot">·</span><span>8 min left in chapter</span><span class="dot">·</span><span>248 wpm</span></div>
+          </div>
+        </div></div></div>
+        <figcaption><div class="name">Header + footer <em>R3</em></div><p>Book, chapter and clock move to a slim top line; reading stats stay at the bottom.</p><div class="tags"><span class="tag addon">Add-on script</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Reading page with an icon-labelled status bar beside the progress bar"><div class="s rd">
+          <div class="txt"></div>
+          <div class="sb">
+            <div class="along">
+              <div class="bar"><i style="width:39%"></i></div>
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"></path><path d="M9 11h6M9 15h6"></path></svg>12/31</span>
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"></path></svg>8m</span>
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"></path><path d="M12 16l4-5"></path></svg>248</span>
+              <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>10:42</span>
+            </div>
+          </div>
+        </div></div></div>
+        <figcaption><div class="name">Compact icons <em>R4</em></div><p>Bar and stats on one line, each stat marked by a small icon instead of words.</p><div class="tags"><span class="tag addon">Add-on script</span></div></figcaption>
+      </figure>
+      <figure>
+        <div class="dev"><div class="screen" role="img" aria-label="Reading page with four labelled stat columns at the bottom"><div class="s rd">
+          <div class="txt"></div>
+          <div class="sb">
+            <div class="bar"><i style="width:39%"></i></div>
+            <div class="stats">
+              <div><b>12/31</b><span>Chapter</span></div>
+              <div><b>8 min</b><span>To finish</span></div>
+              <div><b>248</b><span>Words/min</span></div>
+              <div><b>10:42</b><span>Time</span></div>
+            </div>
+          </div>
+        </div></div></div>
+        <figcaption><div class="name">Stat columns <em>R5</em></div><p>Four labelled numbers, like a dashboard. Needs a two-line status bar, which KOReader can't draw on its own.</p><div class="tags"><span class="tag big">Bigger custom script</span></div></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-map">
+    <div class="sec-head"><h2 id="h-map">Where each reading stat comes from</h2></div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>You asked for</th><th>KOReader out of the box</th><th>With the add-on script</th></tr></thead>
+        <tbody>
+          <tr><td>Pages in current chapter</td><td>Built in: <code>12 ⁄⁄ 31</code></td><td><code>(12/31)</code></td></tr>
+          <tr><td>Time to finish chapter</td><td>Built in, from your reading statistics: <code>⤻ 0:08</code> or <code>8m</code></td><td><code>8 min left in chapter</code></td></tr>
+          <tr><td>Average words per minute</td><td>Not available</td><td><code>248 wpm</code>: words on the page ÷ your average time per page</td></tr>
+          <tr><td>Current time</td><td>Built in: <code>10:42</code></td><td>Unchanged</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="next">Pick a library design and a reading layout (mixing is fine) and tell me what to change. Once you're happy, I'll install the fonts, write the add-on script and set everything up on the Kobo.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  const B=[
+    {t:'Walden',a:'Henry David Thoreau',p:133,r:32,c:'walden'},
+    {t:'Meditations',a:'Marcus Aurelius',p:254,r:64,c:'meditations'},
+    {t:'Pride and Prejudice',a:'Jane Austen',p:432,r:100,c:'pride-and-prejudice'},
+    {t:'Moby-Dick',a:'Herman Melville',p:635,r:12,c:'moby-dick'},
+    {t:'The Art of War',a:'Sun Tzu',p:112,r:88,c:'the-art-of-war'},
+    {t:'Frankenstein',a:'Mary Shelley',p:280,r:0,c:'frankenstein'},
+    {t:'The Odyssey',a:'Homer',p:541,r:47,c:'the-odyssey'},
+    {t:'Middlemarch',a:'George Eliot',p:880,r:22,c:'middlemarch'},
+    {t:'Leaves of Grass',a:'Walt Whitman',p:456,r:5,c:'leaves-of-grass'},
+    {t:'Dracula',a:'Bram Stoker',p:418,r:73,c:'dracula'},
+    {t:'The Republic',a:'Plato',p:390,r:15,c:'the-republic'},
+    {t:'Little Women',a:'Louisa May Alcott',p:759,r:0,c:'little-women'}
+  ];
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const img=b=>`<img src="demo-covers/${b.c}.jpg" alt="">`;
+  const bar=r=>`<div class="bar"><i style="width:${r}%"></i></div>`;
+  const I={
+    home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+    star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    book:'<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/>',
+    up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+    menu:'<path d="M4 7h16M4 12h16M4 17h16"/>'
+  };
+  const sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+  const tb=`<div class="tb"><div>${sv('home')}${sv('star')}${sv('clock')}${sv('book')}</div><div>${sv('up')}${sv('menu')}</div></div>`;
+  const put=(id,html)=>{const el=document.getElementById(id); if(el) el.innerHTML=html;};
+
+  put('lib-A', tb+`<div class="mast"><h3>Library</h3><div><b>12 books</b><br>Sorted by last read</div></div><div class="dbl"></div>`+
+    B.slice(0,5).map(b=>`<div class="row">${img(b)}<div class="meta"><div class="au">${esc(b.a)}</div><div class="ti">${esc(b.t)}</div><div class="pg">${b.p} pages</div></div><div class="pct"><span>${b.r}%</span>${bar(b.r)}</div></div>`).join('')+
+    `<div class="ft"><b>Books</b><span>Page 1 of 3</span></div>`);
+
+  put('lib-B', tb+`<div class="mast"><h3>Books</h3><div><span>Last read</span><b>15</b></div></div><div class="thick"></div><div class="g">`+
+    B.slice(0,12).map(b=>`<div>${img(b)}<div class="bar" style="height:calc(4*var(--u))"><i style="width:${b.r}%"></i></div></div>`).join('')+
+    `</div><div class="ft"><b>1 / 2</b><span>Books</span></div>`);
+
+  put('lib-C', tb+`<div class="g">`+B.slice(0,9).map(b=>`<div>${img(b)}${bar(b.r)}</div>`).join('')+
+    `</div><div class="ft"><b>Books</b><span>1 of 2</span></div>`);
+
+  put('lib-D', tb+`<div class="h"><h3>Books</h3><span>12 · last read</span></div>`+
+    B.slice(0,6).map(b=>`<div class="row">${img(b)}<div class="meta"><div class="ti">${esc(b.t)}</div><div class="au">${esc(b.a)}</div>${bar(b.r)}</div><div class="pct">${b.r}%</div></div>`).join('')+
+    `<div class="ft"><span>Books</span><span>1 of 3</span></div>`);
+
+  put('lib-E', tb+`<div style="display:flex;flex-direction:column;padding-top:calc(6*var(--u))">`+
+    B.slice(0,9).map(b=>`<div class="row"><div class="meta"><div class="ti">${esc(b.t)}</div><div class="au">${esc(b.a)}</div></div><div class="pct">${b.r}%${bar(b.r)}</div></div>`).join('')+
+    `</div><div class="ft"><span>Books</span><span>1 of 2</span></div>`);
+
+  const cur=B[0], left=Math.round(cur.p*(1-cur.r/100));
+  put('lib-F', tb+`<div class="lab" style="padding-top:calc(16*var(--u))">Continue reading</div>`+
+    `<div class="hero">${img(cur)}<div class="meta"><h3>${esc(cur.t)}</h3><div class="au">${esc(cur.a)}</div>${bar(cur.r)}<div class="st"><b>${cur.r}%</b> · ${left} pages left</div><div class="cta">Continue</div></div></div>`+
+    `<div class="lab">Recently opened</div><div class="rec">`+B.slice(1,5).map(b=>`<div>${img(b)}${bar(b.r)}</div>`).join('')+
+    `</div><div class="ft"><span>Books · 12</span><span>See all</span></div>`);
+
+  const TXT=`<p>I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived. I did not wish to live what was not life, living is so dear; nor did I wish to practise resignation, unless it was quite necessary. I wanted to live deep and suck out all the marrow of life, to live so sturdily and Spartan-like as to put to rout all that was not life, to cut a broad swath and shave close, to drive life into a corner, and reduce it to its lowest terms.</p><p>Still we live meanly, like ants; though the fable tells us that we were long ago changed into men; like pygmies we fight with cranes; it is error upon error, and clout upon clout, and our best virtue has for its occasion a superfluous and evitable wretchedness. Our life is frittered away by detail. An honest man has hardly need to count more than his ten fingers, or in extreme cases he may add his ten toes, and lump the rest. Simplicity, simplicity, simplicity! I say, let your affairs be as two or three, and not a hundred or a thousand; instead of a million count half a dozen, and keep your accounts on your thumb-nail.</p><p>Simplify, simplify. Instead of three meals a day, if it be necessary eat but one; instead of a hundred dishes, five; and reduce other things in proportion.</p>`;
+  document.querySelectorAll('.rd .txt').forEach(el=>{el.innerHTML=TXT;});
+
+  function pair(a,b,cls){
+    const A=document.getElementById(a), Bt=document.getElementById(b);
+    function set(on){ document.body.classList.toggle(cls,on); A.setAttribute('aria-pressed',String(!on)); Bt.setAttribute('aria-pressed',String(on)); }
+    A.addEventListener('click',()=>set(false)); Bt.addEventListener('click',()=>set(true));
+  }
+  pair('cv-color','cv-gray','gray');
+  pair('pp-warm','pp-white','white');
+})();
+</script>
