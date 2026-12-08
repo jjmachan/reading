@@ -273,6 +273,35 @@ in
       };
     };
 
+    # A dated copy of the database every night. The database is the only place
+    # most highlights live: the Kobo's own file for a book goes when the book
+    # is deleted from it. The copies sit on the same disk, so they guard
+    # against a bad change, not against losing the disk.
+    systemd.services.highlights-backup = {
+      description = "Nightly copy of the highlights database";
+      serviceConfig = {
+        Type = "oneshot";
+        User = cfg.user;
+        Group = cfg.group;
+        UMask = "0007";
+      };
+      script = ''
+        set -eu
+        mkdir -p ${stateDir}/backups
+        # sqlite's own backup: a consistent copy even if the Export is writing.
+        ${pkgs.sqlite}/bin/sqlite3 ${dbPath} ".backup '${stateDir}/backups/highlights-$(date +%F).db'"
+        # Keep the newest 60.
+        ls -1t ${stateDir}/backups/highlights-*.db | tail -n +61 | xargs -r rm -f --
+      '';
+    };
+    systemd.timers.highlights-backup = {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnCalendar = "daily";
+        Persistent = true; # catch up after a night the machine was off
+      };
+    };
+
     # Obsidian Sync for the vault copy, with Obsidian's own headless client
     # (`ob`). It watches vaultDir and sends each page the Export writes; it also
     # brings down whatever changes elsewhere in the folders this machine holds.
