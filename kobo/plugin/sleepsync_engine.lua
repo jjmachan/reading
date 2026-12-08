@@ -95,6 +95,25 @@ function Engine:ensureConfig(run)
     if not folders then return nil, "folders" end
     local have = {}
     for _, f in ipairs(folders) do have[f.id] = f end
+
+    -- Drop every folder that is not on our list: Syncthing's own "default"
+    -- one, or a share left over from an earlier setup. Each would be checked
+    -- on every run, and one the other device no longer offers ends the run
+    -- with folder_not_shared. This removes the folder's settings in
+    -- Syncthing, never its files.
+    local wanted = {}
+    for _, want in ipairs(Config.folders) do wanted[want.id] = true end
+    for id in pairs(have) do
+        if not wanted[id] then
+            if Api:request("DELETE", "/rest/config/folders/" .. id, nil, 10) then
+                have[id] = nil
+                run.removed = run.removed or {}
+                table.insert(run.removed, id)
+                logger.info("[SleepSync] dropped a share that is not on the list:", id)
+            end
+        end
+    end
+
     for _, want in ipairs(Config.folders) do
         local cur = have[want.id]
         if not cur or cur.path ~= want.path or cur.type ~= want.type then
@@ -284,6 +303,7 @@ function Engine:finalize()
         sent_bytes = run.sent_bytes,
         recv_bytes = run.recv_bytes,
         folders = run.folders,
+        removed = run.removed, -- shares dropped because they are not on the list
     }
     for k, v in pairs(run.extra or {}) do record[k] = v end
     self:writeRecord(record)

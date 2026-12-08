@@ -33,7 +33,7 @@ A sleep-time sync with little to transfer took 12 seconds on a Libra Colour: 5 t
 `sleepsync_engine.lua` is a small state machine driven by a timer:
 
 1. Start Syncthing and wait for its local API.
-2. Make Syncthing's folders match `sleepsync_config.lua`, creating any that are missing.
+2. Make Syncthing's folders match `sleepsync_config.lua`: create any that are missing, and drop any that are not listed (their files are left alone).
 3. Scan the folders this device sends, so new highlights are known before anything is compared.
 4. Wait for the server to connect.
 5. Wait until every folder is settled in both directions: this device needs nothing more, and the server reports it holds everything this device has.
@@ -94,7 +94,7 @@ just test                      # from the top of the repo, with the other tests
 nix develop --command ./test/engine-test.sh   # this one alone, from this folder
 ```
 
-It covers a first sync, a sync with nothing to do, changes in both directions, a cancelled sync, a resumed sync, the server switching to a flat folder, and the server being off. The sleep-time flow runs with a pretend device around it: a normal sync, the skip, waking mid-sync, no Wi-Fi, Wi-Fi dropping out, and the server being off. It needs `syncthing`, `luajit`, `curl` and `perl`, and about 100 MB of free disk.
+It covers a first sync that also drops a stale share, a sync with nothing to do, changes in both directions, a cancelled sync, a resumed sync, the server switching to a flat folder, and the server being off. The sleep-time flow runs with a pretend device around it: a normal sync, the skip, waking mid-sync, no Wi-Fi, Wi-Fi dropping out, and the server being off. It needs `syncthing`, `luajit`, `curl` and `perl`, and about 100 MB of free disk.
 
 The menu code in `main.lua`, and the real hold-back of sleep and Wi-Fi start in `sleepsync_sleep.lua`, only run inside KOReader and are not covered.
 

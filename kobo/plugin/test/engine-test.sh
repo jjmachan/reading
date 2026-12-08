@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the sync engine against two local Syncthing instances:
-#   A plays the Kobo (paired with the nixbox, none of the new folders yet)
+#   A plays the Kobo (paired with the nixbox, none of the new folders yet, one stale share)
 #   B plays the nixbox (shares the three folders)
 # Needs: syncthing, luajit, curl, perl. Everything lives in a temp directory.
 #
@@ -53,6 +53,9 @@ printf '(?d)cover.jpg\n(?d)metadata.opf\n/metadata.db*\n/.calnotes\n' > "$T/data
 # A, the Kobo as it is today: paired with the nixbox, no new folders.
 "$T/startA.sh"; waitup "$KA" 18384; api "$KA" 18384 PATCH /rest/config/options "$OPT" >/dev/null
 api "$KA" 18384 PUT "/rest/config/devices/$IDB" "{\"deviceID\":\"$IDB\",\"name\":\"nixos\",\"addresses\":[\"tcp://127.0.0.1:22101\"]}" >/dev/null
+# It also still carries a share from an older setup, which the nixbox no longer offers.
+mkdir -p "$T/data/A-old"; echo keep > "$T/data/A-old/old-file.txt"
+api "$KA" 18384 PUT "/rest/config/folders/kobo-shelf" "{\"id\":\"kobo-shelf\",\"path\":\"$T/data/A-old\",\"type\":\"sendonly\",\"devices\":$DEV,\"fsWatcherEnabled\":false,$NOMIN}" >/dev/null
 api "$KA" 18384 POST /rest/system/shutdown >/dev/null
 while kill -0 "$(cat "$T/A.pid")" 2>/dev/null; do sleep 0.2; done
 
@@ -74,6 +77,9 @@ FAILED=0
 echo "1. First run: folders get created, 1 highlight goes up, 1 book comes down"
 newbook "Author One" "Book One" 1; newhl ab 1
 engine first; show
+if grep -q 'id="kobo-shelf"' "$T/A/config.xml"; then echo "   FAIL: the old share is still in the Kobo's Syncthing settings"; FAILED=1
+elif [ ! -f "$T/data/A-old/old-file.txt" ]; then echo "   FAIL: the old share's files were touched"; FAILED=1
+else echo "   PASS: the old share is gone from the settings, its files are untouched"; fi
 echo "2. Nothing to sync"
 engine noop; show
 [ -n "${ONLY2:-}" ] && exit 0

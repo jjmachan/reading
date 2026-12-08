@@ -1,7 +1,7 @@
 --[[
 What this Kobo syncs, as data. The engine makes Syncthing match this list on
-every run (creating a folder that is missing), so the setup lives here and not
-in a hand-edited config.xml.
+every run (creating a folder that is missing, dropping one that is not listed),
+so the setup lives here and not in a hand-edited config.xml.
 
 The other device (the nixbox) is NOT named here: it is read from Syncthing's
 own config, where it was paired once. That keeps device IDs and addresses out
